@@ -1,18 +1,20 @@
-import { CONFIG, MOCK_SAMPLES } from './config.js';
-import { SocCharts } from './charts.js';
 import { UI } from './ui.js';
+import { SocCharts } from './charts.js';
 
 document.addEventListener('DOMContentLoaded', () => {
     const charts = new SocCharts();
     UI.initKillChain();
+    
+    // 소켓 연결
+    const socket = io();
 
-    // 1초마다 클럭 업데이트
+    // 서버로부터 실제 로그('new-event')를 받았을 때 실행
+    socket.on('new-event', (data) => {
+        UI.pushStream(data);       // 화면 스트림에 추가
+        UI.updateKillChain(data.type); // 킬체인 업데이트
+        charts.updateData();       // 차트 업데이트
+    });
+
     setInterval(UI.updateClock, 1000);
-
-    // 2초마다 시뮬레이션 데이터 유입
-    setInterval(() => {
-        const sample = MOCK_SAMPLES[Math.floor(Math.random() * MOCK_SAMPLES.length)];
-        UI.pushStream(sample);
-        charts.updateData();
-    }, CONFIG.UPDATE_INTERVAL);
+    console.log("SOC Real-time Mode: Active (Waiting for logs...)");
 });
