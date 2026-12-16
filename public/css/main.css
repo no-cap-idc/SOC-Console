@@ -1,0 +1,33 @@
+/* 전역 변수 및 기본 설정 */
+:root {
+  --bg: #0d1117; 
+  --panel: #161b22; 
+  --border: #30363d;
+  --text: #c9d1d9; 
+  --muted: #8b949e;
+  --critical: #ff4d4d; 
+  --warn: #ff9933; 
+  --ok: #06d6a0; 
+  --info: #4cc9f0;
+}
+
+* { 
+  box-sizing: border-box; 
+  margin: 0; 
+  padding: 0; 
+  font-family: 'Inter', 'Segoe UI', sans-serif; 
+}
+
+body { 
+  background: var(--bg); 
+  color: var(--text); 
+  padding: 10px;
+  height: 100vh;
+  overflow-x: hidden;
+}
+
+/* 실무 느낌의 커스텀 스크롤바 */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: 10px; }
+::-webkit-scrollbar-thumb:hover { background: var(--muted); }
