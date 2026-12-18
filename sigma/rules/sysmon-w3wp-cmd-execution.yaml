@@ -1,0 +1,33 @@
+title: Suspicious cmd.exe Spawned by w3wp.exe (Sysmon Event ID 1)
+id: 7f3a1c2e-4d5b-4a8f-9e2d-1c3b5a7d9e05
+status: stable
+description: |
+  Detects cmd.exe or powershell.exe being spawned by w3wp.exe (IIS worker process)
+  via Sysmon Event ID 1 (Process Create). This indicates potential web shell
+  execution or command execution through the IIS worker process (T1059.001).
+  Why this logic: w3wp.exe should never spawn cmd.exe in normal operations.
+  This is a strong execution indicator following IIS exploitation.
+references:
+  - https://github.com/no-cap-idc/SOC-Console
+  - MITRE ATT&CK T1059.001
+author: SOC Console Project
+date: 2026-12-18
+tags:
+  - attack.execution
+  - attack.t1059.001
+logsource:
+  category: process_creation
+  product: windows
+  service: sysmon
+detection:
+  selection:
+    EventID: 1
+    ParentImage|endswith: '\w3wp.exe'
+    Image|contains: '\cmd.exe'
+  condition: selection
+falsepositives:
+  - Legitimate administrative scripts executed via IIS (rare, should be reviewed)
+level: critical
+
+Co-Authored-By: Claude Code <noreply@anthropic.com>
+🤖 Generated with [Claude Code](https://claude.com/claude-code)

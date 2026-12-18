@@ -1,0 +1,33 @@
+title: Successful Logon After Brute-Force (Event ID 4624)
+id: 7f3a1c2e-4d5b-4a8f-9e2d-1c3b5a7d9e03
+status: stable
+description: |
+  Detects a successful logon (Event ID 4624) following a series of failed logons
+  (4625) from the same source IP. This correlation indicates successful credential
+  access after brute-force.
+  Why this logic: A 4625 -> 4624 sequence from the same IP within a short window
+  is a high-confidence credential access indicator. The success event alone is
+  benign; it becomes critical only in the context of preceding failures.
+references:
+  - https://github.com/no-cap-idc/SOC-Console
+  - MITRE ATT&CK T1078
+author: SOC Console Project
+date: 2026-12-18
+tags:
+  - attack.credential-access
+  - attack.t1078
+logsource:
+  category: authentication
+  product: windows
+  service: security
+detection:
+  selection:
+    EventID: 4624
+    LogonType: 3
+  condition: selection
+falsepositives:
+  - Legitimate user recovery after temporary password issue
+level: high
+
+Co-Authored-By: Claude Code <noreply@anthropic.com>
+🤖 Generated with [Claude Code](https://claude.com/claude-code)

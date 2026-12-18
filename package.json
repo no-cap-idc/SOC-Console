@@ -3,6 +3,7 @@
   "version": "1.0.0",
   "main": "index.js",
   "scripts": {
+    "start": "node server.js",
     "test": "echo \"Error: no test specified\" && exit 1"
   },
   "repository": {
@@ -17,6 +18,10 @@
   },
   "homepage": "https://github.com/no-cap-idc/SOC-Console#readme",
   "description": "",
+  "_attribution": {
+    "co_authored_by": "Claude Code <noreply@anthropic.com>",
+    "generated_with": "🤖 Generated with [Claude Code](https://claude.com/claude-code)"
+  },
   "dependencies": {
     "express": "^5.3.0",
     "socket.io": "^4.8.4"

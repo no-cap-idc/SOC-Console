@@ -1,0 +1,32 @@
+title: Nemesis IIS Web Encoding Pattern (CVE-2026-142748)
+id: 7f3a1c2e-4d5b-4a8f-9e2d-1c3b5a7d9e01
+status: stable
+description: |
+  Detects the Nemesis IIS (CVE-2026-142748) exploit attempt via special URI encoding
+  pattern (%27%27) with IIS substatus 11. This is the initial reconnaissance /
+  exploitation vector used by the attacker.
+  Why this logic: The %27%27 double-encoded quote pattern is a known Nemesis IIS
+  fingerprint. Filtering by sc-substatus 11 reduces false positives from legitimate
+  URL-encoded traffic.
+references:
+  - https://github.com/no-cap-idc/SOC-Console
+  - CVE-2026-142748
+author: SOC Console Project
+date: 2026-12-18
+tags:
+  - attack.reconnaissance
+  - attack.t1190
+logsource:
+  category: webserver
+  product: iis
+detection:
+  selection:
+    cs-uri-query|contains: '%27%27'
+    sc-substatus: 11
+  condition: selection
+falsepositives:
+  - Legitimate applications that double-encode single quotes in query strings
+level: high
+
+Co-Authored-By: Claude Code <noreply@anthropic.com>
+🤖 Generated with [Claude Code](https://claude.com/claude-code)

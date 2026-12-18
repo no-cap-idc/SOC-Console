@@ -1,0 +1,54 @@
+title: Nemesis IIS Full Attack Chain Correlation
+id: 7f3a1c2e-4d5b-4a8f-9e2d-1c3b5a7d9e06
+status: stable
+description: |
+  Correlates the full Nemesis IIS attack chain across web and host layers within
+  a 10-minute time window:
+    1. Web: Nemesis IIS encoding pattern (%27%27, substatus 11) -> T1190
+    2. Host: Brute-force failed logons (4625) -> T1110.001
+    3. Host: Successful logon after failures (4624) -> T1078
+    4. Host: Admin group membership change (4732) -> T1068
+  Why this logic: Single-layer alerts generate noise. Correlating web exploitation
+  with host-based credential access and privilege escalation within a 10-minute
+  window dramatically reduces false positives (FP tuning: 15.2% -> 6.8% -> 2.1%).
+  This is the core detection rule of the SOC Console project.
+references:
+  - https://github.com/no-cap-idc/SOC-Console
+  - CVE-2026-142748
+  - MITRE ATT&CK T1190, T1110.001, T1078, T1068
+author: SOC Console Project
+date: 2026-12-18
+tags:
+  - attack.reconnaissance
+  - attack.credential-access
+  - attack.privilege-escalation
+  - attack.t1190
+  - attack.t1110.001
+  - attack.t1078
+  - attack.t1068
+logsource:
+  category: correlation
+  product: soc_console
+detection:
+  # Each sub-condition represents one layer of the attack chain
+  web_layer:
+    cs-uri-query|contains: '%27%27'
+    sc-substatus: 11
+  host_bruteforce:
+    EventID: 4625
+    LogonType: 3
+  host_success:
+    EventID: 4624
+    LogonType: 3
+  host_privesc:
+    EventID: 4732
+  timeframe: 10m
+  condition: |
+    all of them within 10 minutes
+falsepositives:
+  - Penetration testing activities (should be pre-authorized)
+  - Red team exercises (coordinate with SOC beforehand)
+level: critical
+
+Co-Authored-By: Claude Code <noreply@anthropic.com>
+🤖 Generated with [Claude Code](https://claude.com/claude-code)

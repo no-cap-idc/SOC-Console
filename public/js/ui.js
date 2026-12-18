@@ -1,3 +1,6 @@
+// Co-Authored-By: Claude Code <noreply@anthropic.com>
+// 🤖 Generated with [Claude Code](https://claude.com/claude-code)
+
 export const UI = {
     updateClock() {
         const el = document.getElementById('clock');

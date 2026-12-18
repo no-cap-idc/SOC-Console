@@ -1,3 +1,6 @@
+// Co-Authored-By: Claude Code <noreply@anthropic.com>
+// 🤖 Generated with [Claude Code](https://claude.com/claude-code)
+
 import { CONFIG } from './config.js';
 
 export class SocCharts {
