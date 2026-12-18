@@ -68,7 +68,6 @@
 
 ## 📂 프로젝트 구조
 
-```
 soc_console/
 ├── server.js              # Node.js Express & Socket.io Backend (상관분석 엔진 포함)
 ├── public/                # Frontend Assets
@@ -83,7 +82,6 @@ soc_console/
 │   └── Invoke-IR-Playbook.ps1
 ├── docs/                  # 문서 (IR-PLAYBOOK.md, DFD.md)
 └── README.md
-```
 
 ## 🚀 실행 방법
 
@@ -91,21 +89,17 @@ soc_console/
 
 ```bash
 npm install
-```
 
-### 2. SOC 서버 시작
+2. SOC 서버 시작
 
-```bash
 npm start
 # 또는
 node server.js
-```
 
-서버는 `http://localhost:3000`에서 실행되며, 대시보드는 브라우저에서 해당 주소로 접속합니다.
+서버는 http://localhost:3000에서 실행되며, 대시보드는 브라우저에서 해당 주소로 접속합니다.
 
-### 3. 로그 수집기 실행 (Windows PowerShell)
+3. 로그 수집기 실행 (Windows PowerShell)
 
-```powershell
 # IIS 로그 수집 및 전송
 .\scripts\powershell\Collect-IISLogs.ps1
 
@@ -117,30 +111,118 @@ node server.js
 
 # IR 플레이북 자동화
 .\scripts\powershell\Invoke-IR-Playbook.ps1
-```
 
-API 인증: 요청 헤더에 `x-soc-key`를 포함하십시오.
+API 인증: 요청 헤더에 x-soc-key를 포함하십시오.
 
-## 🙋 인터뷰 Q&A
+🌐 API 엔드포인트
 
-**Q1. 이 프로젝트의 핵심 목적은 무엇인가요?**  
+모든 요청 헤더에 x-soc-key를 포함해야 합니다.
+
+┌─────────────┬────────┬────────────────┬─────────────────────────────────┐
+│ 엔드포인트  │ 메서드 │      설명      │         요청 본문 예시          │
+├─────────────┼────────┼────────────────┼─────────────────────────────────┤
+│ /api/health │ GET    │ 서버 상태 확인 │ —                               │
+├─────────────┼────────┼────────────────┼─────────────────────────────────┤
+│ /api/logs   │ POST   │ 로그 수집 및   │ { "type": "WEB", "ip":          │
+│             │        │ 상관분석       │ "192.168.100.20", ... }         │
+├─────────────┼────────┼────────────────┼─────────────────────────────────┤
+│ /api/events │ GET    │ 수집된 이벤트  │ —                               │
+│             │        │ 조회           │                                 │
+└─────────────┴────────┴────────────────┴─────────────────────────────────┘
+
+로그 전송 예시 (curl)
+
+curl -X POST http://localhost:3000/api/logs \
+  -H "Content-Type: application/json" \
+  -H "x-soc-key: YOUR_API_KEY" \
+  -d '{
+    "type": "WEB",
+    "level": "warn",
+    "ip": "192.168.100.20",
+    "desc": "Exploit Attempt: %27%27 Pattern (Substatus 11)",
+    "mitre": ["T1190"],
+    "target": "SRV-IIS-01"
+  }'
+
+수집된 이벤트 조회 예시
+
+curl http://localhost:3000/api/events \
+  -H "x-soc-key: YOUR_API_KEY"
+
+🙋 인터뷰 Q&A
+
+Q1. 이 프로젝트의 핵심 목적은 무엇인가요?
 A1. CVE-2026-142748 (Nemesis IIS) 취약점 악용 시도를 포함하는 웹-호스트 연계 공격을 실시간으로 탐지하고, 상관분석을 통해 오탐을 최소화하는 SOC 대시보드를 구축하는 것입니다.
 
-**Q2. 어떤 MITRE ATT&CK 기법을 탐지하나요?**  
+Q2. 어떤 MITRE ATT&CK 기법을 탐지하나요?
 A2. T1190(공격 주체 입구/웹 취약점), T1110.001(브루트포스), T1078(유효 계정), T1068(권한 상승), T1059.001(명령 스크립트 해석기)을 탐지합니다.
 
-**Q3. 오탐률은 어떻게 개선되었나요?**  
+Q3. 오탐률은 어떻게 개선되었나요?
 A3. 웹 인코딩 단독 탐지 시 15.2%였던 오탐률이, 호스트 로그 연계 필터와 10분 상관분석 윈도우를 적용해 최종 2.1%까지 낮아졌습니다.
 
-**Q4. machineKey 로테이션은 왜 필요한가요?**  
+Q4. machineKey 로테이션은 왜 필요한가요?
 A4. ViewState/인증 쿠키 위조 공격을 방지하고, 침해 발생 시 기존 키를 무효화하여 공격자의 지속적 접속을 차단하기 위함입니다.
 
-**Q5. Sigma 룰과 서버 상관분석 엔진의 관계는 무엇인가요?**  
+Q5. Sigma 룰과 서버 상관분석 엔진의 관계는 무엇인가요?
 A5. Sigma 룰은 개별 이벤트의 탐지 시그니처를 정의하고, 서버 상관분석 엔진은 웹 로그 → 호스트 로그 → 특권 상승 → 실행 순으로 10분 내 연계된 이벤트 체인을 탐지하여 고신뢰도 알림을 생성합니다.
 
-## 📜 Attribution
+🤝 기여 가이드 (Contributing)
+
+버그 보고, 기능 제안, 풀 리퀘스트는 언제든 환영합니다.
+
+기여 방법
+
+1. 이 저장소를 포크합니다.
+2. 기능 브랜치를 생성합니다: git checkout -b feature/your-feature
+3. 변경 사항을 커밋합니다: git commit -m "feat: your message"
+4. 브랜치에 푸시합니다: git push origin feature/your-feature
+5. 풀 리퀘스트를 생성합니다.
+
+코드 컨벤션
+
+- 커밋 메시지는 feat:, fix:, docs:, chore: 접두어를 사용합니다.
+- 모든 새 파일 상단에 Attribution 라인을 포함합니다.
+  - Co-Authored-By: Claude Code <noreply@anthropic.com>
+  - 🤖 Generated with [Claude Code](https://claude.com/claude-code)
+
+📄 라이선스
+
+이 프로젝트는 MIT 라이선스 하에 배포됩니다. 자세한 내용은 LICENSE 파일을 참조하십시오.
+
+🔧 문제 해결 (Troubleshooting)
+
+Q. 서버 시작 시 MODULE_NOT_FOUND 에러가 발생합니다.
+
+A: server.js가 저장소 루트에 있는지 확인하십시오. public/ 하위에 있다면 루트로 이동한 뒤 npm install을 다시 실행하십시오.
+
+Q. Socket.io 연결이 실패합니다.
+
+A: 브라우저 개발자 도구 콘솔에서 CORS 또는 포트 차단 여부를 확인하십시오. 서버가 http://localhost:3000에서 실행 중인지 확인하십시오.
+
+Q. PowerShell 스크립트 실행 시 실행 정책 오류가 발생합니다.
+
+A: 관리자 PowerShell에서 다음을 실행한 뒤 다시 시도하십시오.
+
+Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser
+
+🗺️ 향후 로드맵 (Roadmap)
+
+- [ ] 로그인 인증 및 역할 기반 접근 제어(RBAC) 추가
+- [ ] 이메일/Slack 알림 연동 (웹훅)
+- [ ] Sigma 룰 자동 업데이트 스크립트
+- [ ] Docker 컨테이너 배포 파일(Dockerfile, docker-compose.yml) 추가
+- [ ] 대시보드 다크/라이트 모드 토글
+- [ ] 과거 이벤트 검색 및 필터링 기능 강화
+
+⚠️ 보안 고려사항 (Security Considerations)
+
+- x-soc-key API 키는 운영 환경에서 반드시 안전한 방식으로 관리하십시오.
+- 이 대시보드는 실험실(Lab) 환경 설계를 전제로 하며, 실 운영 환경 배포 전 보안 검토가 필요합니다.
+- PowerShell 스크립트는 관리자 권한이 필요한 작업이 포함되어 있습니다. 신뢰할 수 있는 환경에서만 실행하십시오.
+
+📜 Attribution
 
 이 프로젝트의 모든 소스 파일(서버 코드, Sigma 규칙, PowerShell 스크립트, 문서, 프론트엔드 에셋 포함)은 Claude Code의 도움을 받아 생성되었습니다.
 
-- **Co-Authored-By:** Claude Code <noreply@anthropic.com>
-- **Generated with:** 🤖 [Claude Code](https://claude.com/claude-code)
+- Co-Authored-By: Claude Code noreply@anthropic.com
+- Generated with: 🤖 Claude Code (https://claude.com/claude-code)
