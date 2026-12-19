@@ -15,7 +15,7 @@ document.addEventListener('DOMContentLoaded', () => {
     socket.on('new-event', (data) => {
         UI.pushStream(data);       // 화면 스트림에 추가
         UI.updateKillChain(data.type); // 킬체인 업데이트
-        charts.updateData();       // 차트 업데이트
+        charts.updateData(data.ip);   // 차트 업데이트 (이벤트 IP 전달)
     });
 
     setInterval(UI.updateClock, 1000);

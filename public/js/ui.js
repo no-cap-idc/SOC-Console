@@ -38,8 +38,8 @@ export const UI = {
 
         // 실시간 KPI 연동
         this.bumpKpi('kpi-total');
-        if(event.level === 'crit') this.bumpKpi('kpi-crit');
-        if(event.type === '4625') this.bumpKpi('kpi-4625');
+        if(event.level === 'crit' || event.level === 'critical') this.bumpKpi('kpi-crit');
+        if(event.type === '4625' || event.type === 'AUTH') this.bumpKpi('kpi-4625');
         if(event.type === 'WEB' && event.level !== 'ok') this.bumpKpi('kpi-web');
     },
 
