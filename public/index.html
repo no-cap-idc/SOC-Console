@@ -22,9 +22,6 @@
             <div class="brand-text">SOC<span class="brand-accent">CONSOLE</span></div>
         </div>
         <div class="topbar-controls">
-            <div class="search-wrap">
-                <input type="text" class="search-input" id="search-input" placeholder="IP 또는 설명 검색…">
-            </div>
             <div class="segment" role="radiogroup" aria-label="시간 범위">
                 <button class="seg-btn active" data-range="today">오늘</button>
                 <button class="seg-btn" data-range="week">이번주</button>
@@ -37,8 +34,8 @@
                 <span class="toggle-thumb"></span>
             </label>
             <div class="status-wrap">
-                <span class="status-dot status-ok"></span>
-                <span class="status-text">수집기 정상</span>
+                <span class="status-dot status-ok" id="status-dot"></span>
+                <span class="status-text" id="status-text">수집기 정상</span>
             </div>
         </div>
     </header>
@@ -47,22 +44,22 @@
         <div class="kpi-card kpi-info">
             <div class="kpi-label">총 이벤트</div>
             <div class="kpi-value mono" id="kpi-total">0</div>
-            <div class="kpi-trend"><span class="trend-dot"></span>실시간 집계</div>
+            <div class="kpi-trend">실시간 집계</div>
         </div>
         <div class="kpi-card kpi-warn">
             <div class="kpi-label">웹 위협</div>
             <div class="kpi-value mono" id="kpi-web">0</div>
-            <div class="kpi-trend"><span class="trend-dot trend-warn"></span>T1190 탐지</div>
+            <div class="kpi-trend">T1190 탐지</div>
         </div>
         <div class="kpi-card kpi-warn">
             <div class="kpi-label">로그인 실패</div>
             <div class="kpi-value mono" id="kpi-4625">0</div>
-            <div class="kpi-trend"><span class="trend-dot trend-warn"></span>T1110.001</div>
+            <div class="kpi-trend">T1110.001</div>
         </div>
         <div class="kpi-card kpi-critical">
             <div class="kpi-label">치명적 경보</div>
             <div class="kpi-value mono" id="kpi-crit">0</div>
-            <div class="kpi-trend"><span class="trend-dot trend-crit"></span>즉시 대응 필요</div>
+            <div class="kpi-trend">즉시 대응 필요</div>
         </div>
     </section>
 
