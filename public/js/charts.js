@@ -17,17 +17,17 @@ export class SocCharts {
             data: {
                 labels: Array.from({length: 12}, (_, i) => `${i*5}m`),
                 datasets: [
-                    { label: 'Failed Logins', data: Array(12).fill(0), borderColor: CONFIG.CHART_COLORS.warn, tension: 0.3, fill: true, backgroundColor: 'rgba(255, 153, 51, 0.1)' },
+                    { label: 'Failed Logins', data: Array(12).fill(0), borderColor: CONFIG.CHART_COLORS.warn, tension: 0.3, fill: true, backgroundColor: 'rgba(245, 158, 11, 0.1)' },
                     { label: 'Critical Events', data: Array(12).fill(0), borderColor: CONFIG.CHART_COLORS.critical, tension: 0.3 }
                 ]
             },
-            options: { 
-                responsive: true, 
+            options: {
+                responsive: true,
                 maintainAspectRatio: false,
                 plugins: { legend: { labels: { color: '#8b949e', font: { size: 10 } } } },
-                scales: { 
-                    x: { grid: { color: '#30363d' }, ticks: { color: '#8b949e' } },
-                    y: { grid: { color: '#30363d' }, ticks: { color: '#8b949e' } }
+                scales: {
+                    x: { grid: { color: '#1f2937' }, ticks: { color: '#8b949e' } },
+                    y: { grid: { color: '#1f2937' }, ticks: { color: '#8b949e' } }
                 }
             }
         });
